@@ -81,7 +81,7 @@ extension Collection where SubSequence == Self, Element == UTF8.CodeUnit {
         let exponent =
           self
           .dropFirst(n)
-          .prefix(while: { $0.isHexDigit })
+          .prefix(while: { $0.isDigit })
         guard !exponent.isEmpty else { return original[..<self.startIndex] }
         self.removeFirst(n + exponent.count)
       }
