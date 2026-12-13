@@ -9,7 +9,19 @@ where
 {
   public enum Configuration {
     case all
+
+    /// Matches tabs and Unicode space separators (`Zs`).
+    ///
+    /// For example, the parser consumes a tab and a hair space (U+200A), but stops at
+    /// a zero-width space (U+200B), which is a format character.
+    ///
+    /// ```swift
+    /// var input = "\t\u{200A}\u{200B}hello"[...].utf8
+    /// try Whitespace(.horizontal).parse(&input)
+    /// assert(Substring(input) == "\u{200B}hello")
+    /// ```
     case horizontal
+
     case vertical
   }
 
@@ -27,8 +39,6 @@ where
 
     @inline(__always)
     func consumeHorizontal() -> Bool {
-      // Unicode chars from `CharacterSet.whitespaces`
-      // General category Zs + \t
       switch bytes.first {
       case 0x20, 0x9:  // U+0020, \t (U+0009)
         bytes.removeFirst()
