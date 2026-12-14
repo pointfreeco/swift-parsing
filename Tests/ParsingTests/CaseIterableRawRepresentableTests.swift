@@ -2,6 +2,23 @@ import Parsing
 import XCTest
 
 final class CaseIterableRawRepresentableTests: XCTestCase {
+  func testCustomEquivalence() throws {
+    enum Keyword: String, CaseIterable {
+      case end, endif
+    }
+
+    let parser = Parsers.CaseIterableRawRepresentableParser<Substring, Keyword, String>(
+      toPrefix: { $0 },
+      areEquivalent: { $0.lowercased() == $1.lowercased() }
+    )
+    var input: Substring = "EndIf;"
+    XCTAssertEqual(try parser.parse(&input), .endif)
+    XCTAssertEqual(input, ";")
+
+    parser.print(.endif, into: &input)
+    XCTAssertEqual(input, "endif;")
+  }
+
   func testParserStringRawValue() throws {
     enum Person: String, CaseIterable {
       case blob = "Blob"
