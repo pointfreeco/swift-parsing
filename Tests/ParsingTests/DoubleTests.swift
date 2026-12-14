@@ -507,4 +507,16 @@ final class DoubleTests: XCTestCase {
       XCTAssertEqual(" Hello", String(input))
     }
   #endif
+
+  func testHexadecimalExponentIsDecimal() throws {
+    // The exponent of a hexadecimal float literal is written in decimal, so trailing hex digits
+    // after it are not part of the number.
+    var input = "0x1p3a"[...].utf8
+    XCTAssertEqual(8, try Double.parser().parse(&input))
+    XCTAssertEqual("a", String(input))
+
+    input = "0x1.8p-1F"[...].utf8
+    XCTAssertEqual(0.75, try Double.parser().parse(&input))
+    XCTAssertEqual("F", String(input))
+  }
 }
