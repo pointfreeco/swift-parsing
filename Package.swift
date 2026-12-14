@@ -1,14 +1,14 @@
-// swift-tools-version:6.2
+// swift-tools-version:6.4
 
 import PackageDescription
 
 let package = Package(
   name: "swift-parsing",
   platforms: [
-    .iOS(.v13),
-    .macOS(.v10_15),
-    .tvOS(.v13),
-    .watchOS(.v6),
+    .iOS(.v15),
+    .macOS(.v12),
+    .tvOS(.v15),
+    .watchOS(.v9),
   ],
   products: [
     .library(
@@ -26,7 +26,7 @@ let package = Package(
   dependencies: [
     .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.0.0"),
     .package(url: "https://github.com/google/swift-benchmark", from: "0.1.1"),
-    .package(url: "https://github.com/pointfreeco/swift-case-paths", from: "1.10.0"),
+    .package(url: "https://github.com/pointfreeco/swift-case-paths", branch: "protocol-case-paths"),
   ],
   targets: [
     .target(
