@@ -118,8 +118,12 @@ extension Parsers {
     @usableFromInline
     let cases: [(case: Output, prefix: Prefix, count: Int)]
 
-    @usableFromInline
-    init(
+    /// Creates a parser that matches case prefixes using a custom comparison.
+    ///
+    /// - Parameters:
+    ///   - toPrefix: Transforms a raw value into the prefix to parse and print.
+    ///   - areEquivalent: Compares an input element with a prefix element during parsing.
+    public init(
       toPrefix: @escaping (Output.RawValue) -> Prefix,
       areEquivalent: @escaping (Input.Element, Input.Element) -> Bool
     ) {
