@@ -166,6 +166,18 @@ where
   public func print(_ output: Result, into input: inout Element.Input) throws {
     try self.terminator.print(into: &input)
     let iterator = try self.decumulator(output)
+    func maximumError(_ maximum: Int) -> PrintingError {
+      .failed(
+        summary: """
+          round-trip expectation failed
+
+          A "Many" parser that parses at most \(maximum) \
+          value\(maximum == 1 ? "" : "s") of \(Element.Output.self) was given more values \
+          than it could have parsed.
+          """,
+        input: input
+      )
+    }
     guard let first = iterator.next() else {
       guard self.minimum == 0
       else {
@@ -182,24 +194,18 @@ where
       }
       return
     }
-    try self.element.print(first, into: &input)
     var count = 1
+    if let maximum = self.maximum, count > maximum {
+      throw maximumError(maximum)
+    }
+    try self.element.print(first, into: &input)
     while let element = iterator.next() {
-      try self.separator.print(into: &input)
-      try self.element.print(element, into: &input)
       count += 1
       if let maximum = self.maximum, count > maximum {
-        throw PrintingError.failed(
-          summary: """
-            round-trip expectation failed
-
-            A "Many" parser that parses at most \(maximum) \
-            value\(self.minimum == 1 ? "" : "s") of \(Element.Output.self) was given more values \
-            than it could have parsed.
-            """,
-          input: input
-        )
+        throw maximumError(maximum)
       }
+      try self.separator.print(into: &input)
+      try self.element.print(element, into: &input)
     }
     guard count >= self.minimum
     else {
